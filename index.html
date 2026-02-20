@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indoor Lighting Simulator</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <span>Lumina</span>
+            </div>
+        </header>
+        
+        <main class="workspace">
+            <div class="preview-area">
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        <p>Drag & Drop or Click to Upload Image</p>
+                        <input type="file" id="imageInput" accept="image/*">
+                    </div>
+                    <canvas id="imageCanvas"></canvas>
+                </div>
+            </div>
+
+            <aside class="controls-sidebar">
+                <div class="sidebar-header">
+                    <h2>Adjustments</h2>
+                    <button id="resetBtn" class="btn-text">Reset</button>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="brightness">Brightness</label>
+                        <span id="brightness-val">0</span>
+                    </div>
+                    <input type="range" id="brightness" min="-100" max="100" value="0">
+                </div>
+                
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="contrast">Contrast</label>
+                        <span id="contrast-val">0</span>
+                    </div>
+                    <input type="range" id="contrast" min="-100" max="100" value="0">
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="warmth">Warmth</label>
+                        <span id="warmth-val">0</span>
+                    </div>
+                    <div class="slider-container warmth-slider">
+                        <input type="range" id="warmth" min="-100" max="100" value="0">
+                    </div>
+                </div>
+
+                <div class="presets-section">
+                    <h3>Presets</h3>
+                    <div class="preset-grid">
+                        <button class="preset-btn" data-b="10" data-c="10" data-w="20">Morning</button>
+                        <button class="preset-btn" data-b="20" data-c="0" data-w="0">Noon</button>
+                        <button class="preset-btn" data-b="-10" data-c="20" data-w="40">Sunset</button>
+                        <button class="preset-btn" data-b="-30" data-c="15" data-w="-20">Evening</button>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="downloadBtn" class="btn primary" disabled>Download Image</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>
